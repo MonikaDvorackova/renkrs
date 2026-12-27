@@ -2,7 +2,7 @@
 //!
 //! A zero-cost, high-performance color library.
 //!
-//! `renkrs` provides conversions between RGB, RGBA, HSL, HSV, and CMYK color spaces.
+//! `renkrs` provides conversions between RGB, RGBA, HSL, HSV, CMYK, and CIELAB color spaces.
 //!
 //! ## Example
 //! ```rust
@@ -23,8 +23,9 @@ mod color;
 mod color_channel;
 mod error;
 mod hsl;
+mod lab;
 mod hsv;
 mod rgb;
 mod rgba;
 
-pub use {cmyk::*, color::*, color_channel::*, error::*, hsl::*, hsv::*, rgb::*, rgba::*};
+pub use {cmyk::*, color::*, color_channel::*, error::*, hsl::*, hsv::*, lab::*, rgb::*, rgba::*};
