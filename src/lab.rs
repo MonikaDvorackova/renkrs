@@ -1,4 +1,4 @@
-use crate::{Color, ColorChannel, Rgb};
+use crate::{Cmyk, Color, ColorChannel, Hsl, Hsv, Rgb, Rgba};
 
 /// CIE L*a*b* color using the D65 reference white and sRGB conversion.
 #[repr(C)]
@@ -67,6 +67,55 @@ impl<T: ColorChannel> From<Lab> for Rgb<T> {
         let g = encode(-0.9692660 * x + 1.8760108 * y + 0.0415560 * z);
         let b = encode(0.0556434 * x - 0.2040259 * y + 1.0572252 * z);
         Self::new(T::from_f32(r), T::from_f32(g), T::from_f32(b))
+    }
+}
+
+
+impl<T: ColorChannel> From<Rgba<T>> for Lab {
+    fn from(color: Rgba<T>) -> Self {
+        Rgb::<T>::from(color).into()
+    }
+}
+
+impl<T: ColorChannel> From<Lab> for Rgba<T> {
+    fn from(color: Lab) -> Self {
+        Rgb::<T>::from(color).into()
+    }
+}
+
+impl From<Hsl> for Lab {
+    fn from(color: Hsl) -> Self {
+        Rgb::<f32>::from(color).into()
+    }
+}
+
+impl From<Lab> for Hsl {
+    fn from(color: Lab) -> Self {
+        Rgb::<f32>::from(color).into()
+    }
+}
+
+impl From<Hsv> for Lab {
+    fn from(color: Hsv) -> Self {
+        Rgb::<f32>::from(color).into()
+    }
+}
+
+impl From<Lab> for Hsv {
+    fn from(color: Lab) -> Self {
+        Rgb::<f32>::from(color).into()
+    }
+}
+
+impl From<Cmyk> for Lab {
+    fn from(color: Cmyk) -> Self {
+        Rgb::<f32>::from(color).into()
+    }
+}
+
+impl From<Lab> for Cmyk {
+    fn from(color: Lab) -> Self {
+        Rgb::<f32>::from(color).into()
     }
 }
 
