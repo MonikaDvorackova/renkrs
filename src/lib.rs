@@ -24,7 +24,8 @@ mod color_channel;
 mod error;
 mod hsl;
 mod hsv;
+mod yuv;
 mod rgb;
 mod rgba;
 
-pub use {cmyk::*, color::*, color_channel::*, error::*, hsl::*, hsv::*, rgb::*, rgba::*};
+pub use {cmyk::*, color::*, color_channel::*, error::*, hsl::*, hsv::*, rgb::*, rgba::*, yuv::*};
